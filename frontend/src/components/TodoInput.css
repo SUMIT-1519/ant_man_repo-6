@@ -1,0 +1,22 @@
+
+.todo-input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.todo-add-btn {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background-color: #4caf50;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.todo-add-btn:hover {
+  background-color: #45a049;
+}
