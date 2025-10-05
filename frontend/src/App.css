@@ -1,20 +1,18 @@
-
 .app-container {
   max-width: 500px;
   margin: 50px auto;
   padding: 20px;
-  background-color:  #F6C32E;
+  background: #F6C32E;
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
   font-family: Arial, sans-serif;
 }
-
 
 .app-title {
   text-align: center;
   font-size: 2.5rem;
   margin-bottom: 20px;
-  color:  #6A4C93;
+  color: #6A4C93;
 }
 
 form {
@@ -32,40 +30,57 @@ input[type="text"] {
 }
 
 button {
-  padding: 10px 15px;
-  border-radius: 8px;
+  padding: 7px 12px;
+  border-radius: 6px;
   border: none;
   background-color: #4caf50;
   color: white;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background 0.3s;
 }
 
 button:hover {
   background-color: #45a049;
 }
+
 .todo-card {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background-color: white;
-  margin-bottom: 12px;
-  padding: 16px;
-  border-radius: 10px;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-  transition: 0.2s;
+  background: white;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: box-shadow 0.2s, transform 0.2s;
 }
 
 .todo-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-.todo-card button {
-  background-color: #f44336;
-  padding: 5px 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.14);
 }
 
-.todo-card button:hover {
-  background-color: #8B0000;
+/* Compact task action buttons */
+.todo-delete-btn, .todo-details-btn {
+  padding: 2px 7px;
+  font-size: 0.85em;
+  border-radius: 4px;
+  margin-left: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.todo-delete-btn {
+  background: #f55;
+  color: #fff;
+}
+.todo-delete-btn:hover {
+  background: #d32f2f;
+}
+.todo-details-btn {
+  background: #ef6c15;
+  color: #fff;
+}
+.todo-details-btn:hover {
+  background: #d88b2b;
 }

@@ -70,6 +70,30 @@ app.get("/todos/:id", async (req, res) => {
   }
 });
 
+app.patch("/todos/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { completed } = req.body;
+
+    if (typeof completed !== "boolean") {
+      return res.status(400).json({ error: "completed must be true or false" });
+    }
+
+    const todo = await Todo.findById(id);
+    if (!todo) {
+      return res.status(404).json({ error: "Task not found" });
+    }
+
+    todo.completed = completed;
+    await todo.save();
+
+    res.json({ message: "Todo updated", todo });
+  } catch (err) {
+    res.status(500).json({ error: "Invalid ID or server error" });
+  }
+});
+
+
 
 
 app.delete("/todos/:id", async (req, res) => {

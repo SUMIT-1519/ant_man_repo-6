@@ -20,6 +20,20 @@ export const deleteTodo = createAsyncThunk("todos/deleteTodo", async (id) => {
   await axios.delete(`${API_URL}/${id}`);
   return id;
 });
+// Fetch a single todo by ID
+export const fetchTodoById = createAsyncThunk("todos/fetchTodoById", async (id) => {
+  const response = await axios.get(`${API_URL}/${id}`);
+  return response.data;
+});
+
+export const updateTodoStatus = createAsyncThunk(
+  "todos/updateTodoStatus",
+  async ({ id, completed }) => {
+    const response = await axios.patch(`${API_URL}/${id}`, { completed });
+    return response.data.todo;
+  }
+);
+
 
 
 const todoSlice = createSlice({
@@ -28,6 +42,7 @@ const todoSlice = createSlice({
     items: [],
     loading: false,
     error: null,
+    selectedTodo: null,
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -48,7 +63,31 @@ const todoSlice = createSlice({
       })
       .addCase(deleteTodo.fulfilled, (state, action) => {
         state.items = state.items.filter((t) => t._id !== action.payload);
+      })
+      .addCase(fetchTodoById.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchTodoById.fulfilled, (state, action) => {
+        state.loading = false;
+        state.selectedTodo = action.payload;
+      })
+      .addCase(fetchTodoById.rejected, (state, action) => {
+        state.loading = false;
+        state.selectedTodo = null;
+        state.error = action.error.message;
+      })
+      .addCase(updateTodoStatus.fulfilled, (state, action) => {
+        const idx = state.items.findIndex((todo) => todo._id === action.payload._id);
+        if (idx >= 0) {
+          state.items[idx] = action.payload;
+        }
+        if (state.selectedTodo?._id === action.payload._id) {
+          state.selectedTodo = action.payload;
+        }
       });
+
+
+
   },
 });
 
